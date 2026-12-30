@@ -8,6 +8,32 @@
         update_cache: true
       when: ansible_os_family == 'Debian'
 
+    - name: RedHat | install dnf-plugins-core (for config-manager)
+      ansible.builtin.dnf:
+        name: dnf-plugins-core
+        state: present
+      when: ansible_os_family == 'RedHat'
+
+    - name: RedHat | enable PowerTools repo (EL8)
+      ansible.builtin.command: dnf config-manager --set-enabled powertools
+      when:
+        - ansible_os_family == 'RedHat'
+        - ansible_distribution_major_version == '8'
+      changed_when: true
+
+    - name: RedHat | enable CRB repo (EL9+)
+      ansible.builtin.command: dnf config-manager --set-enabled crb
+      when:
+        - ansible_os_family == 'RedHat'
+        - ansible_distribution_major_version is version('9', '>=')
+      changed_when: true
+
+    - name: RedHat | install epel-release
+      ansible.builtin.dnf:
+        name: epel-release
+        state: present
+      when: ansible_os_family == 'RedHat'
+
     - name: Install R from package
       ansible.builtin.dnf:
         name: R

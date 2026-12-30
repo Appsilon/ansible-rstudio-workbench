@@ -2,6 +2,8 @@
 ---
 
 rstudio_workbench_version: "2025.05.1"
+rstudio_workbench_build: "304.pro1"
+rstudio_workbench_build_in_filename: false
 rstudio_workbench_install: []
 
 rstudio_workbench_www_port: 8787

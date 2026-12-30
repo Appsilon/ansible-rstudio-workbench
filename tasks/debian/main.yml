@@ -3,9 +3,9 @@
 - name: Install | download deb
   ansible.builtin.get_url:
     url: "{{ rstudio_workbench_download_url }}"
-    dest: "{{ rstudio_workbench_downloads_path }}/rstudio-workbench-{{ rstudio_workbench_version }}-{{ rstudio_workbench_machine_map[ansible_machine] }}.deb"
+    dest: "{{ rstudio_workbench_downloads_path }}/rstudio-workbench-{{ rstudio_workbench_version }}{{ '-' + rstudio_workbench_build if rstudio_workbench_build_in_filename else '' }}-{{ rstudio_workbench_machine_map[ansible_machine] }}.deb"
     mode: '0755'
 
 - name: Install | install deb
   ansible.builtin.apt:
-    deb: "{{ rstudio_workbench_downloads_path }}/rstudio-workbench-{{ rstudio_workbench_version }}-{{ rstudio_workbench_machine_map[ansible_machine] }}.deb"
+    deb: "{{ rstudio_workbench_downloads_path }}/rstudio-workbench-{{ rstudio_workbench_version }}{{ '-' + rstudio_workbench_build if rstudio_workbench_build_in_filename else '' }}-{{ rstudio_workbench_machine_map[ansible_machine] }}.deb"

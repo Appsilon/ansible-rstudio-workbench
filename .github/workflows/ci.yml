@@ -49,6 +49,14 @@ jobs:
             ansible-version: '>=2.11.5'
           - distro: ubuntu2404
             ansible-version: '>=2.11.5'
+          - distro: ubuntu2604
+            ansible-version: '>=2.11.5'
+          - distro: rockylinux8
+            ansible-version: '>=2.11.5,<2.17'
+          - distro: rockylinux9
+            ansible-version: '>=2.11.5'
+          - distro: rockylinux10
+            ansible-version: '>=2.11.5'
 
     steps:
       - name: Check out the codebase
