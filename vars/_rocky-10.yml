@@ -1,0 +1,24 @@
+# vars file
+---
+rstudio_sssd_dependencies:
+  - realmd
+  - oddjob
+  - oddjob-mkhomedir
+  - sssd
+  - adcli
+  - samba-common
+  - samba-common-tools
+  - krb5-workstation
+  - openldap-clients
+  - policycoreutils-python-utils
+
+# NOTE: version/build pinned here on purpose — Posit does not publish a
+# version-agnostic download URL for this platform yet. Overriding
+# rstudio_workbench_version via inventory/group_vars will NOT take effect
+# here (include_vars precedence) — use -e on the ansible-playbook command
+# line instead, and make sure rstudio_workbench_build matches that release.
+rstudio_workbench_version: "2026.12.1"
+rstudio_workbench_build: "304.pro1"
+rstudio_workbench_build_in_filename: true
+
+rstudio_workbench_download_url: "https://dl.posit.co/public/pro/rpm/el/10/x86_64/rstudio-workbench-rhel-{{ rstudio_workbench_version }}-{{ rstudio_workbench_build }}-x86_64.rpm"

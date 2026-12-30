@@ -1,0 +1,13 @@
+# vars file
+---
+rstudio_sssd_dependencies: [sssd-ad, sssd-tools, sssd-dbus, realmd, adcli]
+# NOTE: version/build pinned here on purpose — Posit does not publish a
+# version-agnostic download URL for this platform yet. Overriding
+# rstudio_workbench_version via inventory/group_vars will NOT take effect
+# here (include_vars precedence) — use -e on the ansible-playbook command
+# line instead, and make sure rstudio_workbench_build matches that release.
+rstudio_workbench_version: "2026.12.1"
+rstudio_workbench_build: "304.pro1"
+rstudio_workbench_build_in_filename: true
+rstudio_workbench_download_url: "https://dl.posit.co/public/pro/deb/ubuntu/pool/resolute/main/r/rs/rstudio-server_{{ rstudio_workbench_version }}+{{ rstudio_workbench_build }}/rstudio-workbench-{{ rstudio_workbench_version }}-{{ rstudio_workbench_build }}-{{ rstudio_workbench_machine_map[ansible_machine] }}.deb"
+r_download_url: "https://cdn.rstudio.com/r/ubuntu-{{ ansible_lsb.release | replace('.', '') }}/pkgs"
